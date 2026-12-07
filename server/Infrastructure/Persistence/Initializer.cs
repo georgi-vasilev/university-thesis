@@ -23,7 +23,10 @@
 
         public void Initialize()
         {
-            _db.Database.Migrate();
+            if (_db.Database.GetPendingMigrations().Any())
+            {
+                _db.Database.Migrate();
+            }
 
             SeedRoles();
 

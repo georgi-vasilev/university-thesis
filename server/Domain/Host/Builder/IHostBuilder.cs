@@ -1,8 +1,9 @@
 ﻿namespace Domain.Host.Builder
 {
+    using Common;
     using ErrorOr;
 
-    public interface IHostBuilder
+    public interface IHostBuilder : IBuilder<Host>
     {
         IHostBuilder WithContactInfo(ContactInfo contactInfo);
         IHostBuilder WithVenueId(Guid venueId);

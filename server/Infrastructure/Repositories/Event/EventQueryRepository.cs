@@ -17,6 +17,7 @@
 
         public EventQueryRepository(IApplicationDbContext context) => _context = context;
 
+
         public async Task<PaginatedResult<Event>> GetActiveEventsAsync(
             int pageIndex,
             int pageSize,

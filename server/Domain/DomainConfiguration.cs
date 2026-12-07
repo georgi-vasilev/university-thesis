@@ -13,7 +13,6 @@
                 .AddDomainBuilders()
                 .AddDomainServices()
                 .AddInitialData()
-                .AddScoped<IHostBuilder, HostBuilder>()
                 .AddScoped<ITicketBuilder, TicketBuilder>()
                 .AddScoped<IContactInfoBuilder, ContactInfoBuilder>();
 

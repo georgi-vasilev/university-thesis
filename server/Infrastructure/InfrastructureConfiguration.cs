@@ -12,6 +12,7 @@
     using Domain.Order.Repository;
     using Domain.Venue.Repository;
     using Infrastructure.Services;
+    using MassTransit;
     using Microsoft.AspNetCore.Authentication.JwtBearer;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.EntityFrameworkCore;
@@ -38,6 +39,7 @@
             .AddAuth(configuration)
             .AddStripeServices(configuration)
             .AddSendGridClient(configuration)
+            //.ConfigureMassTransit(configuration)
             .AddServices();
 
         private static IServiceCollection AddDatabase(
@@ -168,6 +170,25 @@
 
                 var client = new SendGridClient(options);
                 return new SendGridClient(apiKey);
+            });
+
+        public static IServiceCollection ConfigureMassTransit(this IServiceCollection services, IConfiguration configuration)
+            => services.AddMassTransit(x =>
+            {
+                x.UsingRabbitMq((context, cfg) =>
+                {
+                    cfg.Host("rabbitmq", "/", h =>
+                    {
+                        h.Username("guest");
+                        h.Password("guest");
+                    });
+
+                    
+            cfg.UseMessageRetry(r => r.Intervals(
+                TimeSpan.FromSeconds(5),
+                TimeSpan.FromSeconds(10),
+                TimeSpan.FromSeconds(15)));
+                });
             });
     }
 }

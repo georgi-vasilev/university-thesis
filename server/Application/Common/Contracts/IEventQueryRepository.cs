@@ -1,10 +1,10 @@
 ﻿namespace Application.Common.Contracts
 {
     using Application.Events.Common;
+    using Application.Events.Queries.GetEventDetails;
+    using Application.Events.Queries.GetEvents;
     using Domain.Event;
     using ErrorOr;
-    using Events.Queries.GetEventDetails;
-    using Events.Queries.GetEvents;
     using Models;
 
     public interface IEventQueryRepository
@@ -17,6 +17,14 @@
             EventOrdering ordering,
             CancellationToken cancellationToken);
         Task<ErrorOr<List<GetEventsOutputModel>>> GetEventsByVenueAsync(Guid venueId, CancellationToken cancelletionToken);
+        /// <summary>
+        /// Get active events
+        /// </summary>
+        /// <param name="pageIndex">integer</param>
+        /// <param name="pageSize">integer</param>
+        /// <param name="ordering">Enumeration</param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         Task<PaginatedResult<Event>> GetActiveEventsAsync(
             int pageIndex,
             int pageSize,
